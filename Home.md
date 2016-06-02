@@ -19,3 +19,33 @@ Welcome to the EMC-NorCal-SE-AlexaChallenge-2016 wiki!
 8. On the next page, you should see on the right-hand side a string that starts off with “arn:” and ends with your function name. Note (copy) this, because we’ll need it in our next step (in my case it is `arn:aws:lambda:us-east-1:439800815305:function:ibQueryFunction`).
 
 9. The next thing we want to do is set up our Alexa Skill. Start by going to the [Alexa Console](https://developer.amazon.com/edw/home.html#/) and logging in. On the next page, select "Alexa Skills Kit"
+
+10. On the next page, select “Add a New Skill.” This will take you to a page where you can name your skill (which will be shown in the Echo app) (`EMC Install Base`), create your invocation name (what users will say to start your skill) (`emc install base`), and the endpoint that we got when we created our Lambda function.
+
+11. We’re going to name our skill **EMC Install Base** and use **emc install base** for our invocation name. Add your Lambda function endpoint and submit the form.
+
+12. The next screen asks us for our intent schema and sample utterances. The intent schema is JSON that defines our intents (the actions that user can take within our skill) and slots (our arguments within a given intent). The sample utterances are example invokations of our skill. It provides the Echo backend a guide to how the user will interact with our skill.:
+
+Look at `intents.json` to see our intent schema:
+{
+  "intents": [
+    {
+      "intent": "GetNextBusIntent",
+      "slots": [
+        {
+          "name": "bus",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "intent": "HelpIntent",
+      "slots": []
+    }
+  ]
+}
+
+13. This defines two intents. The first is the GetNextBusIntent with a type of NUMBER. The other types available are DATE, TIME, DURATION, and LITERAL. The first three are straight-forward and LITERAL is just everything else. The second intent has no slots and will be available for users to ask for help on our skill.
+
+See sample_utterances.txt:
+
